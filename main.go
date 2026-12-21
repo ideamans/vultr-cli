@@ -24,7 +24,7 @@ import (
 // recorded in plugins/vultr-cli/.claude-plugin/plugin.json — a test enforces
 // that the two agree, and the release workflow enforces that both agree with
 // the git tag. Bump it in the same commit as the tag.
-const pluginVersion = "0.3.0"
+const pluginVersion = "0.4.0"
 
 // Overridden at release time by goreleaser via -ldflags.
 var (
@@ -57,6 +57,7 @@ func newRoot() *cobra.Command {
 	root.PersistentFlags().StringVar(&apiKeyFlag, "api-key", "", "Vultr API key (defaults to VULTR_API_KEY environment variable)")
 	root.PersistentFlags().BoolVarP(&forceIPv4Flag, "ipv4", "4", false, "force IPv4 connections to the API (useful with IP-restricted API keys)")
 	buildCommands(root)
+	root.AddCommand(newAPICommand())
 
 	llmcmd.AddTo(root, llmConfig())
 	root.AddCommand(newGenerateCommand())

@@ -63,6 +63,9 @@ Read the signature in the catalog before writing anything.
 - Some list operations take a required filter string first. Pass `''` for "all":
   `vultr plan list '' --per-page 5`.
 - To enumerate everything, use `--all` rather than looping on `--cursor`.
+- If the API needs a field or endpoint govultr lacks, use `vultr api <METHOD> /v2/<path> [body]`
+  (sent verbatim, same key and `-4`). Creating Block Storage needs it: the API requires `tier`.
+  `vultr api POST` / `PATCH` / `DELETE` changes things just like the generated commands — confirm first.
 
 ## 4. Run it, and treat destructive commands as destructive
 
@@ -92,5 +95,6 @@ verbatim — the CLI's messages are actionable as written.
 | `Error: no API key: ...` | `VULTR_API_KEY` unset | ask the user to export it |
 | intermittent 401 | IP-restricted key over IPv6 | add `-4` |
 | `Error: json: unknown field "..."` | body field guessed | re-run with `--schema` and match it exactly |
+| `Missing tier specification.` on `block-storage create` | govultr's body has no `tier` | `vultr api POST /v2/blocks '{...,"tier":"performance"}'` (tiers: `vultr api GET /v2/blocks/tiers`) |
 | `Error: too many arguments: ...` | passed a positional where flags are expected | the signature has `*ListOptions` — use `--per-page` etc. |
 | exit 0 with no output | the operation returns nothing | expected; confirm with the matching `get` or `list` |

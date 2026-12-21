@@ -105,6 +105,16 @@ vultr block-storage list
 vultr firewall-group list
 ```
 
+### API を直接呼ぶ
+
+コマンドはすべて govultr から生成しているので、govultr がまだ持たない項目やエンドポイントは送れない
+（JSON の本文は知らない項目を拒否する）。`vultr api` は書いたとおりの要求を、同じキーと `-4` で送る:
+
+```bash
+vultr api GET /v2/blocks/tiers
+vultr api POST /v2/blocks '{"region":"nrt","size_gb":80,"tier":"performance"}'   # Block Storage は tier が必須になった
+```
+
 ### 引数の規則
 
 | シグネチャの型 | 渡し方 |

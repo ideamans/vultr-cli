@@ -105,6 +105,16 @@ vultr block-storage list
 vultr firewall-group list
 ```
 
+### Calling the API directly
+
+Every command is generated from govultr, so a field or endpoint govultr does not have yet cannot be sent through
+them (their JSON bodies reject unknown fields). `vultr api` sends a request as written, with the same key and `-4`:
+
+```bash
+vultr api GET /v2/blocks/tiers
+vultr api POST /v2/blocks '{"region":"nrt","size_gb":80,"tier":"performance"}'   # Block Storage now requires tier
+```
+
 ### Argument rules
 
 | Type in signature | How to pass |

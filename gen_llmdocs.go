@@ -35,7 +35,7 @@ func newGenerateCommand() *cobra.Command {
 					// llm documents itself in 00-guide.md; gen-llmdocs is a
 					// development command and must not be advertised to agents.
 					Compact: true,
-					Skip:    []string{"llm", "gen-llmdocs"},
+					Skip:    []string{"llm", "gen-llmdocs", "api"},
 				}),
 				"91-schemas.md": bodySchemasMarkdown(),
 			}
