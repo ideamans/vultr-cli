@@ -7,17 +7,18 @@ types below. Field values indicate the expected JSON type. All fields are option
 unless the API rejects their absence, and unknown fields are rejected outright —
 run the operation with `--schema` to print the schema for that operation alone.
 
-- AttachVPC2Req: `{"ip_address":"string","vpc_id":"string"}`
 - BackupScheduleReq: `{"dom":"int","dow":"int","hour":"int","type":"string"}`
-- BareMetalCreate: `{"activation_email":"bool","app_id":"int","app_variables":{"<key>":"string"},"attach_vpc2":["string"],"detach_vpc2":["string"],"enable_ipv6":"bool","enable_vpc2":"bool","hostname":"string","image_id":"string","ipxe_chain_url":"string","label":"string","mdisk_mode":"string","os_id":"int","persistent_pxe":"bool","plan":"string","region":"string","reserved_ipv4":"string","script_id":"string","snapshot_id":"string","sshkey_id":["string"],"tags":["string"],"user_data":"string","user_scheme":"string"}`
-- BareMetalUpdate: `{"app_id":"int","attach_vpc2":["string"],"detach_vpc2":["string"],"enable_ipv6":"bool","enable_vpc2":"bool","image_id":"string","ipxe_chain_url":"string","label":"string","mdisk_mode":"string","os_id":"int","tags":["string"],"user_data":"string","user_scheme":"string"}`
+- BareMetalCreate: `{"activation_email":"bool","app_id":"int","app_variables":{"<key>":"string"},"attach_vpc":["string"],"enable_ipv6":"bool","enable_vpc":"bool","hostname":"string","image_id":"string","ipxe_chain_url":"string","label":"string","mdisk_mode":"string","os_id":"int","persistent_pxe":"bool","plan":"string","region":"string","reserved_ipv4":"string","script_id":"string","snapshot_id":"string","sshkey_id":["string"],"tags":["string"],"user_data":"string","user_scheme":"string"}`
+- BareMetalUpdate: `{"app_id":"int","enable_ipv6":"bool","image_id":"string","ipxe_chain_url":"string","label":"string","mdisk_mode":"string","os_id":"int","tags":["string"],"user_data":"string","user_scheme":"string"}`
 - BlockStorageAttach: `{"instance_id":"string","live":"bool"}`
 - BlockStorageCreate: `{"block_type":"string","bootable":"bool","label":"string","os_id":"int","region":"string","size_gb":"int","snapshot_id":"string"}`
 - BlockStorageDetach: `{"live":"bool"}`
+- BlockStorageSnapshotReq: `{"block_id":"string","description":"string"}`
 - BlockStorageUpdate: `{"label":"string","size_gb":"int"}`
 - CDNZoneEndpointReq: `{"name":"string","size":"int"}`
 - CDNZoneReq: `{"block_ai":"bool","block_bad_bots":"bool","cors":"bool","gzip":"bool","label":"string","origin_domain":"string","origin_scheme":"string","regions":["string"],"ssl_cert":"string","ssl_cert_key":"string","vanity_domain":"string"}`
-- ClusterReq: `{"enable_firewall":"bool","ha_controlplanes":"bool","label":"string","node_pools":[{"auto_scaler":"bool","label":"string","labels":{"<key>":"string"},"max_nodes":"int","min_nodes":"int","node_quantity":"int","plan":"string","tag":"string","taints":[{"effect":"string","key":"string","value":"string"}],"user_data":"string"}],"oidc":{"client_id":"string","groups_claim":"string","issuer_url":"string","username_claim":"string"},"region":"string","version":"string","vpc_id":"string"}`
+- ClusterApplicationDeploymentReq: `{"config":"string","id":"string","timeout":"string"}`
+- ClusterReq: `{"enable_firewall":"bool","ha_controlplanes":"bool","label":"string","node_pools":[{"auto_scaler":"bool","label":"string","labels":{"<key>":"string"},"max_nodes":"int","min_nodes":"int","node_quantity":"int","plan":"string","tag":"string","taints":[{"effect":"string","key":"string","value":"string"}],"user_data":"string","vpc_only":"bool"}],"oidc":{"client_id":"string","groups_claim":"string","issuer_url":"string","username_claim":"string"},"region":"string","version":"string","vpc_id":"string"}`
 - ClusterReqUpdate: `{"label":"string","oidc":{"client_id":"string","groups_claim":"string","issuer_url":"string","username_claim":"string"}}`
 - ClusterUpgradeReq: `{"upgrade_version":"string"}`
 - ContainerRegistryRepoUpdateReq: `{"description":"string"}`
@@ -60,17 +61,17 @@ run the operation with `--schema` to print the schema for that operation alone.
 - ForwardingRule: `{"backend_port":"int","backend_protocol":"string","frontend_port":"int","frontend_protocol":"string","id":"string"}`
 - ISOReq: `{"url":"string"}`
 - InferenceCreateUpdateReq: `{"label":"string"}`
-- InstanceCreateReq: `{"activation_email":"bool","app_id":"int","app_variables":{"<key>":"string"},"attach_vpc":["string"],"attach_vpc2":["string"],"backups":"string","block_devices":[{"block_id":"string","bootable":"bool","disk_size":"int","label":"string"}],"ddos_protection":"bool","disable_public_ipv4":"bool","enable_ipv6":"bool","enable_vpc":"bool","enable_vpc2":"bool","firewall_group_id":"string","hostname":"string","image_id":"string","ipxe_chain_url":"string","iso_id":"string","label":"string","os_id":"int","plan":"string","region":"string","reserved_ipv4":"string","script_id":"string","snapshot_id":"string","sshkey_id":["string"],"tags":["string"],"user_data":"string","user_scheme":"string","vpc_only":"bool"}`
-- InstanceUpdateReq: `{"app_id":"int","attach_vpc":["string"],"attach_vpc2":["string"],"backups":"string","ddos_protection":"bool","detach_vpc":["string"],"detach_vpc2":["string"],"enable_ipv6":"bool","enable_vpc":"bool","enable_vpc2":"bool","firewall_group_id":"string","image_id":"string","label":"string","os_id":"int","plan":"string","tags":["string"],"user_data":"string","user_scheme":"string"}`
+- InstanceCreateReq: `{"activation_email":"bool","app_id":"int","app_variables":{"<key>":"string"},"attach_vpc":["string"],"backups":"string","block_devices":[{"block_id":"string","bootable":"bool","disk_size":"int","label":"string"}],"ddos_protection":"bool","disable_public_ipv4":"bool","enable_ipv6":"bool","enable_vpc":"bool","firewall_group_id":"string","hostname":"string","image_id":"string","ipxe_chain_url":"string","iso_id":"string","label":"string","os_id":"int","plan":"string","region":"string","reserved_ipv4":"string","script_id":"string","snapshot_id":"string","sshkey_id":["string"],"tags":["string"],"user_data":"string","user_scheme":"string","vpc_only":"bool"}`
+- InstanceUpdateReq: `{"app_id":"int","attach_vpc":["string"],"backups":"string","ddos_protection":"bool","detach_vpc":["string"],"enable_ipv6":"bool","enable_memorybacking":"string","enable_vpc":"bool","firewall_group_id":"string","image_id":"string","label":"string","os_id":"int","plan":"string","tags":["string"],"user_data":"string","user_scheme":"string"}`
 - LBFirewallRule: `{"id":"string","ip_type":"string","port":"int","source":"string"}`
-- LoadBalancerReq: `{"auto_ssl":{"domain":"string","domain_sub":"string","domain_zone":"string"},"balancing_algorithm":"string","firewall_rules":[{"id":"string","ip_type":"string","port":"int","source":"string"}],"forwarding_rules":[{"backend_port":"int","backend_protocol":"string","frontend_port":"int","frontend_protocol":"string","id":"string"}],"global_regions":["string"],"health_check":{"check_interval":"int","healthy_threshold":"int","path":"string","port":"int","protocol":"string","response_timeout":"int","unhealthy_threshold":"int"},"http2":"bool","http3":"bool","instances":["string"],"label":"string","nodes":"int","proxy_protocol":"bool","region":"string","ssl":{"certificate":"string","certificate_b64":"string","chain":"string","chain_b64":"string","private_key":"string","private_key_b64":"string"},"ssl_redirect":"bool","sticky_session":{"cookie_name":"string"},"timeout":"int","vpc":"string"}`
+- LoadBalancerReq: `{"auto_ssl":{"domain":"string","domain_sub":"string","domain_zone":"string"},"balancing_algorithm":"string","firewall_rules":[{"id":"string","ip_type":"string","port":"int","source":"string"}],"forwarding_rules":[{"backend_port":"int","backend_protocol":"string","frontend_port":"int","frontend_protocol":"string","id":"string"}],"global_regions":[{"region_id":"string","vpc_id":"string"}],"health_check":{"check_interval":"int","healthy_threshold":"int","path":"string","port":"int","protocol":"string","response_timeout":"int","unhealthy_threshold":"int"},"http2":"bool","http3":"bool","instances":["string"],"label":"string","nodes":"int","proxy_protocol":"bool","region":"string","ssl":{"certificate":"string","certificate_b64":"string","chain":"string","chain_b64":"string","private_key":"string","private_key_b64":"string"},"ssl_redirect":"bool","sticky_session":{"cookie_name":"string"},"timeout":"int","vpc":"string"}`
 - LogsOptions: `{"EndTime":"string","LogLevel":"string","ResourceID":"string","ResourceType":"string","StartTime":"string"}`
 - NATGatewayFirewallRuleCreateReq: `{"notes":"string","port":"string","protocol":"string","subnet":"string","subnet_size":"int"}`
 - NATGatewayFirewallRuleUpdateReq: `{"notes":"string"}`
 - NATGatewayPortForwardingRuleReq: `{"description":"string","enabled":"bool","external_port":"int","internal_ip":"string","internal_port":"int","name":"string","protocol":"string"}`
 - NATGatewayReq: `{"label":"string","tag":"string"}`
 - NodePoolLabelReq: `{"key":"string","value":"string"}`
-- NodePoolReq: `{"auto_scaler":"bool","label":"string","labels":{"<key>":"string"},"max_nodes":"int","min_nodes":"int","node_quantity":"int","plan":"string","tag":"string","taints":[{"effect":"string","key":"string","value":"string"}],"user_data":"string"}`
+- NodePoolReq: `{"auto_scaler":"bool","label":"string","labels":{"<key>":"string"},"max_nodes":"int","min_nodes":"int","node_quantity":"int","plan":"string","tag":"string","taints":[{"effect":"string","key":"string","value":"string"}],"user_data":"string","vpc_only":"bool"}`
 - NodePoolReqUpdate: `{"auto_scaler":"bool","labels":{"<key>":"string"},"max_nodes":"int","min_nodes":"int","node_quantity":"int","tag":"string","taints":[{"effect":"string","key":"string","value":"string"}],"user_data":"string"}`
 - NodePoolTaintReq: `{"effect":"string","key":"string","value":"string"}`
 - OIDCAuthorizeParameters: `{"ClientID":"string","Nonce":"string","RedirectURI":"string","ResponseMode":"string","ResponseType":"string","Scope":"string","State":"string"}`
@@ -97,12 +98,14 @@ run the operation with `--schema` to print the schema for that operation alone.
 - SSHKeyReq: `{"name":"string","ssh_key":"string"}`
 - SnapshotReq: `{"description":"string","instance_id":"string"}`
 - SnapshotURLReq: `{"description":"string","uefi":"bool","url":"string"}`
+- SnapshotUpdateReq: `{"description":"string"}`
 - Soa: `{"email":"string","nsprimary":"string"}`
 - StartupScriptReq: `{"name":"string","script":"string","type":"string"}`
 - SubAccountReq: `{"email":"string","subaccount_id":"string","subaccount_name":"string"}`
 - UserReq: `{"acls":["string"],"api_enabled":"bool","email":"string","name":"string","password":"string","service_user":"bool"}`
-- VPC2AttachDetachReq: `{"nodes":["string"]}`
-- VPC2Req: `{"description":"string","ip_block":"string","ip_type":"string","prefix_length":"int","region":"string"}`
 - VPCReq: `{"description":"string","region":"string","v4_subnet":"string","v4_subnet_mask":"int"}`
+- VPNCreateReq: `{"label":"string","protocol":"string","subnet":"string","subnet_prefix":"int","vpc_id":"string"}`
+- VPNEndpointReq: `{"ip_address":"string","label":"string","pre_shared_key":"string","remote_subnets":[{"subnet":"string","subnet_prefix":"int"}]}`
+- VPNUpdateReq: `{"label":"string"}`
 - VirtualFileSystemStorageReq: `{"disk_type":"string","label":"string","region":"string","storage_size":{"bytes":"int","gb":"int"},"tags":["string"]}`
 - VirtualFileSystemStorageUpdateReq: `{"label":"string","storage_size":{"bytes":"int","gb":"int"}}`

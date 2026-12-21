@@ -88,6 +88,22 @@ vultr instance create '{"region":"nrt","plan":"vc2-1c-1gb","os_id":1743}'
 vultr instance create @instance.json        # or from a file
 ```
 
+### Reach what govultr does not model: `vultr api`
+
+Every other command is generated from govultr's types, and their bodies reject
+unknown fields. When the Vultr API has a field or endpoint govultr lacks, send
+the request directly. It uses the same key, `-4` and retries:
+
+```bash
+vultr api GET /v2/blocks/tiers                       # endpoint govultr does not wrap
+vultr api POST /v2/blocks '{"region":"nrt","size_gb":80,"label":"data","tier":"performance"}'
+vultr api PATCH /v2/blocks/<id> @resize.json         # body: inline, @file or -
+```
+
+The path starts with `/v2/`. Nothing checks the body, so read the Vultr API
+reference for its fields. Prefer the generated command whenever it can express
+the call.
+
 ### Enumerate everything
 
 ```bash
@@ -101,6 +117,7 @@ vultr instance list --all | jq '.data[].id'
 | `Error: no API key: ...` | credentials missing | set `VULTR_API_KEY` or pass `--api-key` |
 | intermittent 401 | IP-restricted key resolving over IPv6 | add `-4` |
 | `Error: json: unknown field "..."` | guessed a body field name | run the operation with `--schema` and match it |
+| `Error: {"error":"Missing tier specification.","status":400}` on `block-storage create` | Block Storage now needs a `tier` (`standard`, `premium`, `performance`, `accelerated`), which govultr's body does not have | `vultr api POST /v2/blocks '{... ,"tier":"performance"}'`; list tiers and prices with `vultr api GET /v2/blocks/tiers` |
 | `Error: too many arguments: ...` | passed a value where the operation takes a flag | check the signature in the catalog — `*ListOptions` means flags, not a positional |
 | empty output, exit 0 | the operation returns nothing | expected; verify with a corresponding `get`/`list` |
 

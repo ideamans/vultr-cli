@@ -33,14 +33,12 @@ Backup API (2 operations)
 
 ## `vultr bare-metal-server`
 
-BareMetalServer API (24 operations)
+BareMetalServer API (21 operations)
 
 - `vultr bare-metal-server attach-vpc <string> <string>` — AttachVPC(string, string)
-- `vultr bare-metal-server attach-vpc2 <string> <json:AttachVPC2Req>` `[--schema]` — AttachVPC2(string, *AttachVPC2Req)
 - `vultr bare-metal-server create <json:BareMetalCreate>` `[--schema]` — Create(*BareMetalCreate) -> *BareMetalServer
 - `vultr bare-metal-server delete <string>` — Delete(string)
 - `vultr bare-metal-server detach-vpc <string> <string>` — DetachVPC(string, string)
-- `vultr bare-metal-server detach-vpc2 <string> <string>` — DetachVPC2(string, string)
 - `vultr bare-metal-server get <string>` — Get(string) -> *BareMetalServer
 - `vultr bare-metal-server get-bandwidth <string>` — GetBandwidth(string) -> *Bandwidth
 - `vultr bare-metal-server get-upgrades <string>` — GetUpgrades(string) -> *Upgrades
@@ -51,7 +49,6 @@ BareMetalServer API (24 operations)
 - `vultr bare-metal-server list-ipv4s <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListIPv4s(string, *ListOptions) -> []IPv4, *Meta
 - `vultr bare-metal-server list-ipv6s <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListIPv6s(string, *ListOptions) -> []IPv6, *Meta
 - `vultr bare-metal-server list-vpc-info <string>` — ListVPCInfo(string) -> []VPCInfo
-- `vultr bare-metal-server list-vpc2-info <string>` — ListVPC2Info(string) -> []VPC2Info
 - `vultr bare-metal-server mass-halt <v1,v2,...>` — MassHalt([]string)
 - `vultr bare-metal-server mass-reboot <v1,v2,...>` — MassReboot([]string)
 - `vultr bare-metal-server mass-start <v1,v2,...>` — MassStart([]string)
@@ -72,15 +69,20 @@ Billing API (5 operations)
 
 ## `vultr block-storage`
 
-BlockStorage API (7 operations)
+BlockStorage API (12 operations)
 
 - `vultr block-storage attach <string> <json:BlockStorageAttach>` `[--schema]` — Attach(string, *BlockStorageAttach)
 - `vultr block-storage create <json:BlockStorageCreate>` `[--schema]` — Create(*BlockStorageCreate) -> *BlockStorage
+- `vultr block-storage create-snapshot <json:BlockStorageSnapshotReq>` `[--schema]` — CreateSnapshot(*BlockStorageSnapshotReq) -> *BlockStorageSnapshot
 - `vultr block-storage delete <string>` — Delete(string)
+- `vultr block-storage delete-snapshot <string>` — DeleteSnapshot(string)
 - `vultr block-storage detach <string> <json:BlockStorageDetach>` `[--schema]` — Detach(string, *BlockStorageDetach)
 - `vultr block-storage get <string>` — Get(string) -> *BlockStorage
+- `vultr block-storage get-snapshot <string>` — GetSnapshot(string) -> *BlockStorageSnapshot
 - `vultr block-storage list` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — List(*ListOptions) -> []BlockStorage, *Meta
+- `vultr block-storage list-snapshots` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListSnapshots(*ListOptions) -> []BlockStorageSnapshot, *Meta
 - `vultr block-storage update <string> <json:BlockStorageUpdate>` `[--schema]` — Update(string, *BlockStorageUpdate)
+- `vultr block-storage update-snapshot <string> <json:BlockStorageSnapshotReq>` `[--schema]` — UpdateSnapshot(string, *BlockStorageSnapshotReq)
 
 ## `vultr cdn`
 
@@ -139,7 +141,7 @@ ContainerRegistry API (30 operations)
 
 ## `vultr database`
 
-Database API (65 operations)
+Database API (66 operations)
 
 - `vultr database add-read-only-replica <string> <json:DatabaseAddReplicaReq>` `[--schema]` — AddReadOnlyReplica(string, *DatabaseAddReplicaReq) -> *Database
 - `vultr database create <json:DatabaseCreateReq>` `[--schema]` — Create(*DatabaseCreateReq) -> *Database
@@ -184,6 +186,7 @@ Database API (65 operations)
 - `vultr database list-quotas <string>` — ListQuotas(string) -> []DatabaseQuota, *Meta
 - `vultr database list-schema-registry-advanced-options <string>` — ListSchemaRegistryAdvancedOptions(string) -> *DatabaseSchemaRegistryAdvancedOptions, []AvailableOption
 - `vultr database list-service-alerts <string> <json:DatabaseListAlertsReq>` `[--schema]` — ListServiceAlerts(string, *DatabaseListAlertsReq) -> []DatabaseAlert
+- `vultr database list-services` — ListServices() -> *DatabaseServices
 - `vultr database list-topics <string>` — ListTopics(string) -> []DatabaseTopic, *Meta
 - `vultr database list-users <string>` — ListUsers(string) -> []DatabaseUser, *Meta
 - `vultr database pause-connector <string> <string>` — PauseConnector(string, string)
@@ -262,11 +265,10 @@ Inference API (6 operations)
 
 ## `vultr instance`
 
-Instance API (37 operations)
+Instance API (34 operations)
 
 - `vultr instance attach-iso <string> <string>` — AttachISO(string, string)
 - `vultr instance attach-vpc <string> <string>` — AttachVPC(string, string)
-- `vultr instance attach-vpc2 <string> <json:AttachVPC2Req>` `[--schema]` — AttachVPC2(string, *AttachVPC2Req)
 - `vultr instance create <json:InstanceCreateReq>` `[--schema]` — Create(*InstanceCreateReq) -> *Instance
 - `vultr instance create-ipv4 <string> [<bool|null>]` — CreateIPv4(string, *bool) -> *IPv4
 - `vultr instance create-reverse-ipv4 <string> <json:ReverseIP>` `[--schema]` — CreateReverseIPv4(string, *ReverseIP)
@@ -277,7 +279,6 @@ Instance API (37 operations)
 - `vultr instance delete-reverse-ipv6 <string> <string>` — DeleteReverseIPv6(string, string)
 - `vultr instance detach-iso <string>` — DetachISO(string)
 - `vultr instance detach-vpc <string> <string>` — DetachVPC(string, string)
-- `vultr instance detach-vpc2 <string> <string>` — DetachVPC2(string, string)
 - `vultr instance get <string>` — Get(string) -> *Instance
 - `vultr instance get-backup-schedule <string>` — GetBackupSchedule(string) -> *BackupSchedule
 - `vultr instance get-bandwidth <string>` — GetBandwidth(string) -> *Bandwidth
@@ -291,7 +292,6 @@ Instance API (37 operations)
 - `vultr instance list-ipv6 <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListIPv6(string, *ListOptions) -> []IPv6, *Meta
 - `vultr instance list-reverse-ipv6 <string>` — ListReverseIPv6(string) -> []ReverseIP
 - `vultr instance list-vpc-info <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListVPCInfo(string, *ListOptions) -> []VPCInfo, *Meta
-- `vultr instance list-vpc2-info <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListVPC2Info(string, *ListOptions) -> []VPC2Info, *Meta
 - `vultr instance mass-halt <v1,v2,...>` — MassHalt([]string)
 - `vultr instance mass-reboot <v1,v2,...>` — MassReboot([]string)
 - `vultr instance mass-start <v1,v2,...>` — MassStart([]string)
@@ -314,25 +314,31 @@ ISO API (5 operations)
 
 ## `vultr kubernetes`
 
-Kubernetes API (26 operations)
+Kubernetes API (33 operations)
 
 - `vultr kubernetes create-cluster <json:ClusterReq>` `[--schema]` — CreateCluster(*ClusterReq) -> *Cluster
+- `vultr kubernetes create-cluster-application-deployment <string> <json:ClusterApplicationDeploymentReq>` `[--schema]` — CreateClusterApplicationDeployment(string, *ClusterApplicationDeploymentReq) -> *ClusterApplicationDeployment
 - `vultr kubernetes create-node-pool <string> <json:NodePoolReq>` `[--schema]` — CreateNodePool(string, *NodePoolReq) -> *NodePool
 - `vultr kubernetes create-node-pool-label <string> <string> <json:NodePoolLabelReq>` `[--schema]` — CreateNodePoolLabel(string, string, *NodePoolLabelReq) -> *NodePoolLabel
 - `vultr kubernetes create-node-pool-taint <string> <string> <json:NodePoolTaintReq>` `[--schema]` — CreateNodePoolTaint(string, string, *NodePoolTaintReq) -> *NodePoolTaint
 - `vultr kubernetes delete-cluster <string>` — DeleteCluster(string)
+- `vultr kubernetes delete-cluster-application-deployment <string> <string>` — DeleteClusterApplicationDeployment(string, string)
 - `vultr kubernetes delete-cluster-with-resources <string>` — DeleteClusterWithResources(string)
 - `vultr kubernetes delete-node-pool <string> <string>` — DeleteNodePool(string, string)
 - `vultr kubernetes delete-node-pool-instance <string> <string> <string>` — DeleteNodePoolInstance(string, string, string)
 - `vultr kubernetes delete-node-pool-label <string> <string> <string>` — DeleteNodePoolLabel(string, string, string)
 - `vultr kubernetes delete-node-pool-taint <string> <string> <string>` — DeleteNodePoolTaint(string, string, string)
 - `vultr kubernetes get-cluster <string>` — GetCluster(string) -> *Cluster
+- `vultr kubernetes get-cluster-application-deployment <string> <string>` — GetClusterApplicationDeployment(string, string) -> *ClusterApplicationDeployment
+- `vultr kubernetes get-cluster-resources <string>` — GetClusterResources(string) -> *ClusterResources
 - `vultr kubernetes get-kube-config <string>` — GetKubeConfig(string) -> *KubeConfig
 - `vultr kubernetes get-node-pool <string> <string>` — GetNodePool(string, string) -> *NodePool
 - `vultr kubernetes get-node-pool-label <string> <string> <string>` — GetNodePoolLabel(string, string, string) -> *NodePoolLabel
 - `vultr kubernetes get-node-pool-taint <string> <string> <string>` — GetNodePoolTaint(string, string, string) -> *NodePoolTaint
 - `vultr kubernetes get-upgrades <string>` — GetUpgrades(string) -> []string
 - `vultr kubernetes get-versions` — GetVersions() -> *Versions
+- `vultr kubernetes list-cluster-application-deployments <string>` — ListClusterApplicationDeployments(string) -> []ClusterApplicationDeployment
+- `vultr kubernetes list-cluster-applications-available` — ListClusterApplicationsAvailable() -> []ClusterApplication
 - `vultr kubernetes list-clusters` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListClusters(*ListOptions) -> []Cluster, *Meta
 - `vultr kubernetes list-node-pool-labels <string> <string>` — ListNodePoolLabels(string, string) -> []NodePoolLabel
 - `vultr kubernetes list-node-pool-taints <string> <string>` — ListNodePoolTaints(string, string) -> []NodePoolTaint
@@ -342,6 +348,7 @@ Kubernetes API (26 operations)
 - `vultr kubernetes update-cluster <string> <json:ClusterReqUpdate>` `[--schema]` — UpdateCluster(string, *ClusterReqUpdate)
 - `vultr kubernetes update-node-pool <string> <string> <json:NodePoolReqUpdate>` `[--schema]` — UpdateNodePool(string, string, *NodePoolReqUpdate) -> *NodePool
 - `vultr kubernetes upgrade <string> <json:ClusterUpgradeReq>` `[--schema]` — Upgrade(string, *ClusterUpgradeReq)
+- `vultr kubernetes upgrade-cluster-application-deployment <string> <string>` — UpgradeClusterApplicationDeployment(string, string)
 
 ## `vultr load-balancer`
 
@@ -517,13 +524,14 @@ ReservedIP API (8 operations)
 
 ## `vultr snapshot`
 
-Snapshot API (5 operations)
+Snapshot API (6 operations)
 
 - `vultr snapshot create <json:SnapshotReq>` `[--schema]` — Create(*SnapshotReq) -> *Snapshot
 - `vultr snapshot create-from-url <json:SnapshotURLReq>` `[--schema]` — CreateFromURL(*SnapshotURLReq) -> *Snapshot
 - `vultr snapshot delete <string>` — Delete(string)
 - `vultr snapshot get <string>` — Get(string) -> *Snapshot
 - `vultr snapshot list` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — List(*ListOptions) -> []Snapshot, *Meta
+- `vultr snapshot update <string> <json:SnapshotUpdateReq>` `[--schema]` — Update(string, *SnapshotUpdateReq)
 
 ## `vultr ssh-key`
 
@@ -578,7 +586,7 @@ VirtualFileSystemStorage API (9 operations)
 
 ## `vultr vpc`
 
-VPC API (20 operations)
+VPC API (21 operations)
 
 - `vultr vpc create <json:VPCReq>` `[--schema]` — Create(*VPCReq) -> *VPC
 - `vultr vpc create-nat-gateway <string> <json:NATGatewayReq>` `[--schema]` — CreateNATGateway(string, *NATGatewayReq) -> *NATGateway
@@ -593,6 +601,7 @@ VPC API (20 operations)
 - `vultr vpc get-nat-gateway-firewall-rule <string> <string> <string>` — GetNATGatewayFirewallRule(string, string, string) -> *NATGatewayFirewallRule
 - `vultr vpc get-nat-gateway-port-forwarding-rule <string> <string> <string>` — GetNATGatewayPortForwardingRule(string, string, string) -> *NATGatewayPortForwardingRule
 - `vultr vpc list` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — List(*ListOptions) -> []VPC, *Meta
+- `vultr vpc list-attachments <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListAttachments(string, *ListOptions) -> []VPCAttachment, *Meta
 - `vultr vpc list-nat-gateway-firewall-rules <string> <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListNATGatewayFirewallRules(string, string, *ListOptions) -> []NATGatewayFirewallRule, *Meta
 - `vultr vpc list-nat-gateway-port-forwarding-rules <string> <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListNATGatewayPortForwardingRules(string, string, *ListOptions) -> []NATGatewayPortForwardingRule, *Meta
 - `vultr vpc list-nat-gateways <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListNATGateways(string, *ListOptions) -> []NATGateway, *Meta
@@ -601,15 +610,18 @@ VPC API (20 operations)
 - `vultr vpc update-nat-gateway-firewall-rule <string> <string> <string> <json:NATGatewayFirewallRuleUpdateReq>` `[--schema]` — UpdateNATGatewayFirewallRule(string, string, string, *NATGatewayFirewallRuleUpdateReq) -> *NATGatewayFirewallRule
 - `vultr vpc update-nat-gateway-port-forwarding-rule <string> <string> <string> <json:NATGatewayPortForwardingRuleReq>` `[--schema]` — UpdateNATGatewayPortForwardingRule(string, string, string, *NATGatewayPortForwardingRuleReq) -> *NATGatewayPortForwardingRule
 
-## `vultr vpc2`
+## `vultr vpn`
 
-VPC2 API (8 operations)
+VPN API (11 operations)
 
-- `vultr vpc2 attach <string> <json:VPC2AttachDetachReq>` `[--schema]` — Attach(string, *VPC2AttachDetachReq)
-- `vultr vpc2 create <json:VPC2Req>` `[--schema]` — Create(*VPC2Req) -> *VPC2
-- `vultr vpc2 delete <string>` — Delete(string)
-- `vultr vpc2 detach <string> <json:VPC2AttachDetachReq>` `[--schema]` — Detach(string, *VPC2AttachDetachReq)
-- `vultr vpc2 get <string>` — Get(string) -> *VPC2
-- `vultr vpc2 list` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — List(*ListOptions) -> []VPC2, *Meta
-- `vultr vpc2 list-nodes <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListNodes(string, *ListOptions) -> []VPC2Node, *Meta
-- `vultr vpc2 update <string> <string>` — Update(string, string)
+- `vultr vpn create <json:VPNCreateReq>` `[--schema]` — Create(*VPNCreateReq) -> *VPN
+- `vultr vpn create-endpoint <string> <json:VPNEndpointReq>` `[--schema]` — CreateEndpoint(string, *VPNEndpointReq) -> *VPNEndpoint
+- `vultr vpn delete <string>` — Delete(string)
+- `vultr vpn delete-endpoint <string> <string>` — DeleteEndpoint(string, string)
+- `vultr vpn get <string>` — Get(string) -> *VPN
+- `vultr vpn get-endpoint <string> <string>` — GetEndpoint(string, string) -> *VPNEndpoint
+- `vultr vpn get-endpoint-config-file <string> <string>` — GetEndpointConfigFile(string, string) -> *VPNEndpointConfigFile
+- `vultr vpn list` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — List(*ListOptions) -> []VPN, *Meta
+- `vultr vpn list-endpoints <string>` `[--all --cursor --description --label --main-ip --per-page --region --tag]` — ListEndpoints(string, *ListOptions) -> []VPNEndpoint, *Meta
+- `vultr vpn update <string> <json:VPNUpdateReq>` `[--schema]` — Update(string, *VPNUpdateReq) -> *VPN
+- `vultr vpn update-endpoint <string> <string> <json:VPNEndpointReq>` `[--schema]` — UpdateEndpoint(string, string, *VPNEndpointReq) -> *VPNEndpoint
